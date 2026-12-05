@@ -3331,31 +3331,7 @@ function isSuspending(x) {
 }
 
 function cloneReplayNode(replayNode) {
-  return replayNode.length === 4
-    ? cloneReplayElement(replayNode)
-    : replayNode.length === 6
-      ? cloneReplaySuspenseBoundary(replayNode)
-      : replayNode;
-}
-
-function cloneReplaySuspenseBoundary(replaySuspenseBoundary) {
-  return [
-    replaySuspenseBoundary[0],
-    replaySuspenseBoundary[1],
-    replaySuspenseBoundary[2],
-    replaySuspenseBoundary[3],
-    replaySuspenseBoundary[4],
-    replaySuspenseBoundary[5],
-  ];
-}
-
-function cloneReplayElement(replayElement) {
-  return [
-    replayElement[0],
-    replayElement[1],
-    replayElement[2],
-    replayElement[3],
-  ];
+  return replayNode.slice();
 }
 
 function replayElement(
